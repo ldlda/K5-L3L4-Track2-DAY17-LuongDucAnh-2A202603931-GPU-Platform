@@ -1,0 +1,11 @@
+{
+  "source": "bench_infer_cache.json",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "valid": true,
+  "X_gpu_img_s": 9941.593137686583,
+  "batch": 64,
+  "p50_ms": 4.25949995405972,
+  "p95_ms": 5.080520058982074,
+  "T_cold_s": 0.1652577999047935,
+  "time": 1796152480.1482232
+}
