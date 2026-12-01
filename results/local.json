@@ -1,0 +1,13 @@
+{
+  "python": "3.12.16",
+  "os": "Linux 6.12.0-208.112.5.3.el9uek.aarch64",
+  "machine": "aarch64",
+  "cpu_count": 4,
+  "node_hash": "1489f0fc1cf7",
+  "time": 1796121221.3307564,
+  "torch": null,
+  "spawn_ok": true,
+  "io_ok": true,
+  "py_ok": true,
+  "suggested_n_workers": 4
+}
