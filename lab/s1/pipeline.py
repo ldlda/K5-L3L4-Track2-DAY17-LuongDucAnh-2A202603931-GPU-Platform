@@ -36,11 +36,19 @@ class ParcelImages(torch.utils.data.Dataset):
         d = np.load(DATA / "cifar10k.npz")
         self.x, self.y = d[f"x_{split}"], d[f"y_{split}"]
         self.tf = T.Compose([T.ToTensor(), T.Normalize(MEAN, STD)])
+        self.infer_cache = None
+        if split == "test":
+            self.infer_cache = torch.stack([
+                self.tf(Image.fromarray(img).resize((IMAGE_SIZE, IMAGE_SIZE), Image.BILINEAR))
+                for img in self.x
+            ])
 
     def __len__(self):
         return len(self.y)
 
     def __getitem__(self, i):
+        if self.infer_cache is not None:
+            return self.infer_cache[i], int(self.y[i])
         img = Image.fromarray(self.x[i]).resize((IMAGE_SIZE, IMAGE_SIZE), Image.BILINEAR)
         return self.tf(img), int(self.y[i])
 
