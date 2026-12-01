@@ -1,0 +1,2 @@
+infer_loader_s=0.743354
+cached_tensor_bytes=98304000
