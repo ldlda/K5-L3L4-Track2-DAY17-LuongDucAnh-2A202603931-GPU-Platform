@@ -1,0 +1,4 @@
+n_workers: 4
+w1_route_cost:  {threads: 1.0, processes: 4.0, async: 1.0, why: "Pure Python CPU work holds the GIL; processes can use multiple cores, while these coroutines do not yield."}
+w2_checksum:    {threads: 2.0, processes: 2.0, async: 1.0, why: "Hashing releases the GIL, so threads and processes may run in parallel; memory and startup overhead may limit speedup."}
+w3_remote_call: {threads: 4.0, processes: 4.0, async: 4.0, why: "Calls spend time waiting, so four concurrent calls can overlap their waits."}
