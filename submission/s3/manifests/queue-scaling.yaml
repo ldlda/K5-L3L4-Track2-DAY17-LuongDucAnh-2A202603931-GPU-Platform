@@ -1,0 +1,35 @@
+# Requires KEDA and a Redis instance; replace the address and authenticate it.
+# Predictive scheduling and urgent-job age alerts require separate controllers.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: regular-transcription-scale
+spec:
+  scaleTargetRef: {name: transcriber-regular}
+  minReplicaCount: 18
+  maxReplicaCount: 110
+  pollingInterval: 15
+  cooldownPeriod: 300
+  triggers:
+    - type: redis
+      metadata:
+        address: redis:6379
+        listName: transcribe-regular
+        listLength: '4'
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: urgent-transcription-scale
+spec:
+  scaleTargetRef: {name: transcriber-urgent}
+  minReplicaCount: 6
+  maxReplicaCount: 116
+  pollingInterval: 5
+  cooldownPeriod: 300
+  triggers:
+    - type: redis
+      metadata:
+        address: redis:6379
+        listName: transcribe-urgent
+        listLength: '1'

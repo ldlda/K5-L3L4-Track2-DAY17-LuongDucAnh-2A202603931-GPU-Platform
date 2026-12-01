@@ -1,0 +1,9 @@
+# Apply to the dedicated transcription namespace, not to a shared namespace.
+# If quota is exhausted, pods remain pending; alert on pending pods and backlog.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: transcription-gpu-budget
+spec:
+  hard:
+    requests.nvidia.com/gpu: '116'

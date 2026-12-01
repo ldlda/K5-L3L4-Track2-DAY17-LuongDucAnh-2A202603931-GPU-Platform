@@ -1,0 +1,56 @@
+app:
+  name: LDA Call Transcriptor
+  one_line: Post-call Vietnamese transcription for a call center, with audio retention and priority jobs.
+load:
+  peak_rps: 1.6666666667
+  peak_to_avg: 7.1428571429
+  slo_p95_ms: 600000
+  assumption_why: >-
+    At a sustained 500 active calls and five minutes per call, about 100 calls
+    finish per minute. The average assumes 70 concurrent calls. These are
+    planning assumptions; urgent jobs have a separate 120-second target.
+tiers:
+  - name: job_dispatcher
+    kind: Deployment
+    bound: io
+    load_share: 1.0
+    per_replica_rps: 2.0
+    target_util: 0.7
+    replicas_peak: 2
+    replicas_min: 2
+    latency_s: 0.1
+    in_flight: 0.1666666667
+    cold_start_s: 5
+    scale_signal: concurrency
+    gpu: {type: none, per_replica: 0, sharing: none}
+  - name: transcription_worker
+    kind: Deployment
+    bound: gpu
+    load_share: 1.0
+    per_replica_rps: 0.0206349206
+    target_util: 0.7
+    replicas_peak: 116
+    replicas_min: 24
+    latency_s: 48.46153846
+    in_flight: 80.76923077
+    cold_start_s: 30
+    scale_signal: queue_depth
+    gpu: {type: NVIDIA-L4, per_replica: 1, sharing: dedicated}
+evidence:
+  from_s1: {X_gpu_img_s: 9941.593137686583, T_cold_s: 0.1652577999047935}
+  from_s2: {queue_policy_p95_wait_s: 1, cpu_policy_p95_wait_s: 217}
+cost:
+  gpu_hour_usd: 0.706832276
+  gpu_hours_per_day_min: 576
+  gpu_hours_per_day_peak: 760
+  usd_per_1k_requests: 20.07
+failure_modes:
+  - what: Urgent calls finish in a burst and queue age rises.
+    detect: Oldest urgent job age and urgent backlog rise toward the deadline.
+    respond: Prioritize urgent work, scale workers, and alert when capacity cannot meet the deadline.
+  - what: A worker cannot load the model or runs out of GPU memory.
+    detect: Readiness fails, retries increase, or the GPU worker exits.
+    respond: Preserve the recording, retry with a bounded policy, and quarantine repeated failures.
+  - what: A recording has a missing channel or unintelligible audio.
+    detect: Validate channel count and flag transcription errors or low-confidence output.
+    respond: Mark the transcript for review and retain the original audio for an authorized agent.

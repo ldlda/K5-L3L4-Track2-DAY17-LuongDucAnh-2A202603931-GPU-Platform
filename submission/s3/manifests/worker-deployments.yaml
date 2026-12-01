@@ -1,0 +1,64 @@
+# Design illustration: replace the image with the actual worker after implementing it.
+# The worker must load Whisper before making /tmp/model-ready and consume the
+# queue named in QUEUE_NAME. Redis and persistent audio storage are external.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transcriber-regular
+spec:
+  replicas: 18
+  selector:
+    matchLabels: {app: transcriber, priority: regular}
+  template:
+    metadata:
+      labels: {app: transcriber, priority: regular}
+    spec:
+      containers:
+        - name: worker
+          image: example.invalid/lda-call-transcriptor/worker:replace-me
+          env:
+            - {name: QUEUE_NAME, value: transcribe-regular}
+            - {name: REDIS_ADDRESS, value: 'redis:6379'}
+          resources:
+            requests: {cpu: '2', memory: 8Gi, nvidia.com/gpu: 1}
+            limits: {cpu: '4', memory: 16Gi, nvidia.com/gpu: 1}
+          readinessProbe:
+            exec:
+              command: [test, -f, /tmp/model-ready]
+            periodSeconds: 5
+          startupProbe:
+            exec:
+              command: [test, -f, /tmp/model-ready]
+            periodSeconds: 5
+            failureThreshold: 60
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transcriber-urgent
+spec:
+  replicas: 6
+  selector:
+    matchLabels: {app: transcriber, priority: urgent}
+  template:
+    metadata:
+      labels: {app: transcriber, priority: urgent}
+    spec:
+      containers:
+        - name: worker
+          image: example.invalid/lda-call-transcriptor/worker:replace-me
+          env:
+            - {name: QUEUE_NAME, value: transcribe-urgent}
+            - {name: REDIS_ADDRESS, value: 'redis:6379'}
+          resources:
+            requests: {cpu: '2', memory: 8Gi, nvidia.com/gpu: 1}
+            limits: {cpu: '4', memory: 16Gi, nvidia.com/gpu: 1}
+          readinessProbe:
+            exec:
+              command: [test, -f, /tmp/model-ready]
+            periodSeconds: 5
+          startupProbe:
+            exec:
+              command: [test, -f, /tmp/model-ready]
+            periodSeconds: 5
+            failureThreshold: 60

@@ -4,13 +4,13 @@
 
 ## 1. Thông tin học viên
 
-- Họ và tên:
-- MSSV:
-- Lớp:
-- Email:
-- Link repo bài nộp:
-- Ngày học Day17 theo lịch lớp:
-- Môi trường S1 và laptop S2:
+- Họ và tên: Luong Duc Anh
+- MSSV: 2A202603931
+- Lớp: K5L3-T2
+- Email: lda@ldlda.com
+- Link repo bài nộp: https://github.com/ldlda/Fork-K5-L3L4-Track2-DAY17-LuongDucAnh-2A202603931-GPU-Platform
+- Ngày học Day17 theo lịch lớp: 1/12/26
+- Môi trường S1 và laptop S2: PC, VPS
 - Nguồn S1: số đo GPU của mình hoặc fixture dự phòng; ghi rõ lựa chọn và lý do.
 
 ## 2. Tóm tắt cách làm
