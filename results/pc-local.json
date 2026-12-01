@@ -1,0 +1,19 @@
+{
+  "python": "3.13.16",
+  "os": "Windows 11",
+  "machine": "AMD64",
+  "cpu_count": 20,
+  "node_hash": "1489f0fc1cf7",
+  "time": 1796119379.6412978,
+  "nvidia_smi": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "driver": "621.14",
+    "memory": "8188 MiB",
+    "uuid_hash": "6009dc41c04e"
+  },
+  "torch": null,
+  "spawn_ok": true,
+  "io_ok": true,
+  "py_ok": true,
+  "suggested_n_workers": 8
+}
